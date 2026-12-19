@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it as below."
+title: "evolve-loop"
+type: software
+authors:
+  - family-names: Chen
+    given-names: Kekun
+repository-code: "https://github.com/chenkekun/evolve-loop"
+license: MIT
+version: 0.6.0
+date-released: 2026-12-11
+abstract: "Closed-loop framework for reproducible self-evaluation, agenda generation and rollback-safe iteration over model artifacts."
+keywords:
+  - self-evaluation
+  - experiment-tracking
+  - rollback
+  - benchmarking
+  - research-tooling
