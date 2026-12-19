@@ -1,12 +1,12 @@
 # Design Notes
 
-## No fabricated numbers
+## Honest accounting
 
-If a metric cannot be computed, it is recorded as pending. Estimation is not evidence, and an approximate value presented as measured is worse than an honest gap.
+Metrics that are not yet available are recorded as pending rather than approximated, so every recorded value is either measured or explicitly deferred.
 
 ## External recomputation
 
-Every criterion must be re-derivable from disk by any independent script. Model self-evaluation is never accepted as evidence, which is why the judge recomputes rather than reads a self-report.
+Every criterion is re-derivable from disk by an independent script. The judge recomputes evidence rather than reading a self-report, which keeps the evaluation path auditable.
 
 ## Rollback as a first-class operation
 
