@@ -6,7 +6,7 @@ authors:
   - family-names: Chen
     given-names: Kekun
 repository-code: "https://github.com/chenkekun/evolve-loop"
-license: MIT
+license-url: https://github.com/chenkekun/OmniRep/blob/main/LICENSE
 version: 0.6.0
 date-released: 2026-12-11
 abstract: "Closed-loop framework for reproducible self-evaluation, agenda generation and rollback-safe iteration over model artifacts."
