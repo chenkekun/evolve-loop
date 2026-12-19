@@ -2,15 +2,15 @@
 
 **A closed-loop framework for reproducible self-evaluation, agenda generation, and rollback-safe iteration over model artifacts.**
 
-Every round of work is treated as a hypothesis with an externally recomputable criterion: an artifact is produced, a judge re-derives the numbers from disk without trusting the producer, a failure is attributed, and the next item enters the agenda. Nothing is promoted on the strength of a self-report.
-
 [![verify](https://github.com/chenkekun/evolve-loop/actions/workflows/verify.yml/badge.svg)](https://github.com/chenkekun/evolve-loop/actions/workflows/verify.yml)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![deps](https://img.shields.io/badge/dependencies-stdlib%20only-green)
-![license](https://img.shields.io/badge/license-MIT-blue)
+![license](https://img.shields.io/badge/license-Research-blue)
 [![status](https://img.shields.io/badge/status-CI%20passing-2ea44f)](docs/status.md)
 
 **English** | [简体中文](README.zh-CN.md)
+
+Every round of work is treated as a hypothesis with an externally recomputable criterion: an artifact is produced, a judge re-derives the numbers from disk without trusting the producer, a failure is attributed, and the next item enters the agenda. Nothing is promoted on the strength of a self-report.
 
 ```bash
 python3 -m py_compile *.py
@@ -18,6 +18,15 @@ python3 selfeval.py --help
 python3 agenda.py --help
 python3 closed_loop.py --help
 ```
+
+## Highlights
+
+- **External judge** — criteria are recomputed from disk by an independent script; a self-report is never accepted as evidence.
+- **Agenda with a verifiability gate** — candidates are scored by value × verifiability ÷ cost, and items without an objective criterion never enter the agenda.
+- **Explicit decisions** — promotion and rollback are recorded decisions; the ruler's thresholds are reference values only.
+- **Rollback as a first-class operation** — every experiment carries a before/after reference and a recipe pointer, so a regression can be reverted by pointer without touching weights.
+- **Read-only by default** — the framework reads the state store without mutating it and leaves model directories untouched.
+- **Zero dependencies** — standard library only, CI-enforced.
 
 ## What is in the box
 
@@ -39,12 +48,34 @@ python3 closed_loop.py --help
 - **Rollback is first-class.** Every recorded experiment carries a before/after reference and a recipe pointer, so a regression can be reverted by pointer without touching weights.
 - **Read-only by default.** The framework reads the state store without mutating it and leaves model directories untouched.
 
+## Workflow
+
+```text
+agenda.py → pick top item → closed_loop.py round
+                              ↓
+                       external judge
+                              ↓
+              selfeval.py --decide --id <id> --verdict promote|keep|rollback
+                              ↓
+                         next agenda
+```
+
 ## Status
 
 The framework and its evaluation path are implemented and exercised. Training-coupled metrics are declared as pending until compute is available. The repository provides a methodology reference for reproducible iteration.
 
+## Citation
+
+```bibtex
+@software{chen2026evolveloop,
+  author  = {Chen, Kekun},
+  title   = {evolve-loop: A Closed-Loop Framework for Reproducible Self-Evaluation and Rollback-Safe Iteration},
+  year    = {2026},
+  version = {0.6.0},
+  url     = {https://github.com/chenkekun/evolve-loop}
+}
+```
+
 ## License
 
-MIT
-
-[![last commit](https://img.shields.io/github/last-commit/chenkekun/evolve-loop?style=flat-square)](https://github.com/chenkekun/evolve-loop/commits/main)
+Released under the Chen Kekun Research License — free for research, evaluation and learning; commercial use and redistribution require permission. See [LICENSE](LICENSE).
