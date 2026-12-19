@@ -9,6 +9,6 @@ jobs:
   regression:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: echo "scheduled regression for evolve-loop"
       - run: python3 -m py_compile *.py
