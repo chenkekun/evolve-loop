@@ -1,5 +1,7 @@
 # evolve-loop
 
+> **Research preview.** This repository documents ideas and reference mechanisms for study and review. It is not a drop-in library: integration code, datasets, trained weights and deployment tooling are out of scope. See [NOTICE.md](NOTICE.md) and [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
+
 **A closed-loop framework for reproducible self-evaluation, agenda generation, and rollback-safe iteration over model artifacts.**
 
 Every round of work is treated as a hypothesis with an externally recomputable criterion: an artifact is produced, a judge re-derives the numbers from disk without trusting the producer, a failure is attributed, and the next item enters the agenda. Nothing is promoted on the strength of a self-report.
