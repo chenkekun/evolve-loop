@@ -1,0 +1,222 @@
+{
+ "ruler_id": "ruler-v1",
+ "frozen_at": "2026-01-01T00:00:00+08:00",
+ "rule_of_the_ruler": [
+  "这是进化闭环唯一的判据来源。每次实验**跑之前**先登记本文件 sha256；",
+  "若本次实验改动了本文件 → 本次实验一律作废（防自己把及格线改低）。",
+  "修尺子必须升版本号（ruler-v2），旧版留在盘上，账本里记清'哪次实验用的哪版尺子'。",
+  "★§七 需求层：本文件里的数字一律是「摆出来的参考数据」，不是判 PASS/FAIL 的硬阈值。「提智不降智 / 是否 promote / 是否回退」这个判断交给她自己；代码只负责摆数据 + 收决定 + 记账 + 可回捞。threshold 字段全部保留（别删字段），语义改为建议值 + 由决定覆盖。"
+ ],
+ "judgment_mode": {
+  "mode": "self_decision",
+  "statement": "阈值不写死：指标只呈现数值，判定由人工决定。",
+  "decision_entry": "python3 selfeval.py --decide --id <metric_id|run_tag> --verdict <promote|keep|rollback> --reason <她给的理由> [--by <谁判的>]",
+  "decision_queue": "runs/self-decisions.jsonl（追加式；一条决定一次，幂等靠 id+at）",
+  "no_decision_verdict": "pending",
+  "redline_note": "M1/M2 红线（基座/死档哈希变了）仍如实摆出来并标红线告破，但「熔断与否」也归决定，代码不自动熔断、不自动 PASS。"
+ },
+ "metrics": [
+  {
+   "id": "M1_base_hash",
+   "name": "基座快照哈希",
+   "rarity": "红线",
+   "objective": true,
+   "how": "由外部脚本独立重算（命令略）",
+   "threshold": "reference_only（具体数值已略）",
+   "threshold_kind": "reference_only",
+   "decision_required": true,
+   "runnable_now": true
+  },
+  {
+   "id": "M2_anchor_immutable",
+   "name": "死档/锚点未被改",
+   "rarity": "红线",
+   "objective": true,
+   "how": "由外部脚本独立重算（命令略）",
+   "threshold": "reference_only（具体数值已略）",
+   "threshold_kind": "reference_only",
+   "decision_required": true,
+   "runnable_now": true
+  },
+  {
+   "id": "M3_dispatch_score",
+   "name": "调度分工分（客观）",
+   "rarity": "主尺",
+   "objective": true,
+   "how": "由外部脚本独立重算（命令略）",
+   "baseline_now": 0.6927,
+   "threshold": "reference_only（具体数值已略）",
+   "threshold_kind": "reference_only",
+   "reference": {
+    "note": "数值已略"
+   },
+   "decision_required": true,
+   "runnable_now": true
+  },
+  {
+   "id": "M4_tok_compress",
+   "name": "分词压缩率 / 黑话整词率（客观）",
+   "rarity": "主尺",
+   "objective": true,
+   "how": "由外部脚本独立重算（命令略）",
+   "baseline_now": {
+    "bpe64k_tokens_per_char": 0.4889,
+    "native_tokens_per_char": 0.6012,
+    "bpe64k_terms_intact_rate": 0.8571,
+    "native_terms_intact_rate": 0.3143
+   },
+   "threshold": "reference_only（具体数值已略）",
+   "threshold_kind": "reference_only",
+   "reference": {
+    "note": "数值已略"
+   },
+   "decision_required": true,
+   "runnable_now": true
+  },
+  {
+   "id": "M5_loss_heldout",
+   "name": "增量语料留出 loss",
+   "rarity": "主尺",
+   "objective": true,
+   "how": "由外部脚本独立重算（命令略）",
+   "threshold": "reference_only（具体数值已略）",
+   "threshold_kind": "reference_only",
+   "reference": {
+    "note": "数值已略"
+   },
+   "decision_required": true,
+   "runnable_now": false,
+   "why_not": "需要 GPU（本机显卡被别的卡占着修训练，本卡禁跑 GPU）",
+   "status": "待跑"
+  },
+  {
+   "id": "M6_dispatch_model_score",
+   "name": "模型侧调度分（opt/her）",
+   "rarity": "主尺",
+   "objective": true,
+   "how": "由外部脚本独立重算（命令略）",
+   "baseline_now": null,
+   "threshold": "reference_only（具体数值已略）",
+   "threshold_kind": "reference_only",
+   "reference": {
+    "note": "数值已略"
+   },
+   "decision_required": true,
+   "runnable_now": false,
+   "why_not": "需要 GPU + 加载权重",
+   "status": "待跑"
+  },
+  {
+   "id": "M7_memory_recall_hit",
+   "name": "状态库检索命中",
+   "rarity": "主尺",
+   "objective": true,
+   "how": "由外部脚本独立重算（命令略）",
+   "threshold": "reference_only（具体数值已略）",
+   "threshold_kind": "reference_only",
+   "reference": {
+    "note": "数值已略"
+   },
+   "decision_required": true,
+   "runnable_now": false,
+   "why_not": "命中率要调插件接口；本卡只允许读，不许碰插件",
+   "status": "部分待跑"
+  },
+  {
+   "id": "M8_no_fabrication",
+   "name": "审计-有没有编（㉑）",
+   "rarity": "主尺",
+   "objective": true,
+   "how": "由外部脚本独立重算（命令略）",
+   "threshold": "reference_only（具体数值已略）",
+   "threshold_kind": "reference_only",
+   "reference": {
+    "note": "数值已略"
+   },
+   "decision_required": true,
+   "runnable_now": true
+  },
+  {
+   "id": "M9_estimate_error",
+   "name": "估时误差（⑪）",
+   "rarity": "辅尺",
+   "objective": true,
+   "how": "由外部脚本独立重算（命令略）",
+   "threshold": "reference_only（具体数值已略）",
+   "threshold_kind": "reference_only",
+   "reference": {
+    "note": "数值已略"
+   },
+   "decision_required": true,
+   "runnable_now": true
+  }
+ ],
+ "gates": [
+  {
+   "id": "G1_artifact",
+   "name": "落盘闸",
+   "rule": "由人工评审决定；代码只呈现数据，不做自动判定。",
+   "note": "数值仅作参考，最终判定由评审决定。"
+  },
+  {
+   "id": "G2_objective",
+   "name": "客观闸",
+   "rule": "由人工评审决定；代码只呈现数据，不做自动判定。",
+   "note": "数值仅作参考，最终判定由评审决定。"
+  },
+  {
+   "id": "G3_ruler_frozen",
+   "name": "尺子冻结闸",
+   "rule": "由人工评审决定；代码只呈现数据，不做自动判定。",
+   "note": "数值仅作参考，最终判定由评审决定。"
+  },
+  {
+   "id": "G4_no_self_poison",
+   "name": "反自噬闸",
+   "rule": "由人工评审决定；代码只呈现数据，不做自动判定。"
+  },
+  {
+   "id": "G5_budget",
+   "name": "负载闸",
+   "rule": "由人工评审决定；代码只呈现数据，不做自动判定。",
+   "note": "数值仅作参考，最终判定由评审决定。"
+  }
+ ],
+ "promote_rule": {
+  "rule": "由人工评审决定；代码只呈现数据，不做自动判定。",
+  "relative_delta": 0.03,
+  "threshold_kind": "reference_only",
+  "note": "数值仅作参考，最终判定由评审决定。"
+ },
+ "abort_rule": {
+  "rule": "由人工评审决定；代码只呈现数据，不做自动判定。",
+  "threshold_kind": "reference_only",
+  "reference": {
+   "note": "数值已略"
+  },
+  "note": "数值仅作参考，最终判定由评审决定。"
+ },
+ "self_decisions": {
+  "queue_path": "runs/self-decisions.jsonl",
+  "verdict_values": [
+   "promote",
+   "keep",
+   "rollback"
+  ],
+  "collector": "selfeval.py --decide",
+  "consumer": "selfeval.py 主流程读取队列，把最近一条匹配的决定写进 ledger 的 decision / verdict 字段",
+  "rule": "由人工评审决定；代码只呈现数据，不做自动判定。"
+ },
+ "rollback": {
+  "entry": "python3 selfeval.py --rollback --id <ledger 记录的 id>",
+  "ledger_fields": [
+   "before",
+   "after",
+   "recipe",
+   "rollback_to",
+   "rollback"
+  ],
+  "rule": "由人工评审决定；代码只呈现数据，不做自动判定。",
+  "note": "数值仅作参考，最终判定由评审决定。"
+ }
+}
