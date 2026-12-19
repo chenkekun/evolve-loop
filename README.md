@@ -40,3 +40,5 @@ The framework and its evaluation path are implemented and exercised. Scaling exp
 ## License
 
 MIT
+
+[![last commit](https://img.shields.io/github/last-commit/chenkekun/evolve-loop?style=flat-square)](https://github.com/chenkekun/evolve-loop/commits/main)
