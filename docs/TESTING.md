@@ -1,12 +1,9 @@
 # Testing
 
-The repository's CI compiles every module and checks that the command-line entry points are importable:
-
 ```bash
-python3 -m py_compile *.py
-python3 selfeval.py --help
-python3 agenda.py --help
-python3 closed_loop.py --help
+python verify_all.py
 ```
 
-The negative-control path in `closed_loop.py` demonstrates that the judge can return FAIL; it is exercised as part of the module's own checks.
+`verify_all.py` compiles every module, checks the CLI entry points, runs the checkpoint-integrity and corpus-leak negative controls, and generates an agenda. It exits non-zero on any mismatch.
+
+CI runs `verify_all.py` on Python 3.10 and 3.12.

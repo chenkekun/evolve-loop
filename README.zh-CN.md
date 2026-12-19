@@ -13,10 +13,8 @@
 每一轮工作都被当作一个带外部可重算判据的假设：产出物落盘 → 由独立裁判从磁盘重新推导数字而不信任生产者 → 失败归因 → 下一项进入议程。任何东西都不会仅凭自述被晋升。
 
 ```bash
-python3 -m py_compile *.py
-python3 selfeval.py --help
-python3 agenda.py --help
-python3 closed_loop.py --help
+python verify_all.py
+# ... 5/5 passed
 ```
 
 ## 亮点
@@ -35,8 +33,7 @@ python3 closed_loop.py --help
 | `ruler-v1.json` | 评估标尺：一组冻结的指标、闸门与参考阈值。阈值**仅供参考**——代码只呈现数字，绝不自动晋升或自动判失败。 |
 | `selfeval.py` | 评估当前可计算的指标，尚未可用的指标记为 `pending`，追加到账本，并依据显式决定记录给出判定。 |
 | `agenda.py` | 从四个只读来源（未收口条目、上次假设、标尺短板、操作者备注）构建下一份议程，按 价值 × 可验证性 ÷ 成本 打分，并**拒绝任何没有客观判据的条目**。 |
-| `closed_loop.py` | 执行路径：跑真实任务 → 独立重算证据 → 失败归因 → 下一项议程。支持完整性与回归类任务。 |
-| `closed_loop_ext.py`、`closed_loop_tools.py`、`closed_loop_audit.py` | 额外任务类型的扩展、证据工具，以及验证裁判失败路径的反例对照。 |
+| `closed_loop.py` | 执行路径：跑真实任务 → 独立重算证据 → 失败归因 → 下一项议程。内置反例对照，验证裁判能返回 FAIL。 |
 | `tokguard.py` | 词表 id 空间卫生：只追加 id、退役 id 永不复用、提案的映射与校验。 |
 | `loop.sh` | 一键日巡：备份账本 → 自评 → 无效产出审计 → 打印议程。 |
 
@@ -59,6 +56,8 @@ agenda.py → 取 top 条目 → closed_loop.py round
                               ↓
                            下一份议程
 ```
+
+完整结果与产出脚本见 [RESULTS.md](RESULTS.md)。
 
 ## 状态
 

@@ -13,10 +13,8 @@
 Every round of work is treated as a hypothesis with an externally recomputable criterion: an artifact is produced, a judge re-derives the numbers from disk without trusting the producer, a failure is attributed, and the next item enters the agenda. Nothing is promoted on the strength of a self-report.
 
 ```bash
-python3 -m py_compile *.py
-python3 selfeval.py --help
-python3 agenda.py --help
-python3 closed_loop.py --help
+python verify_all.py
+# ... 5/5 passed
 ```
 
 ## Highlights
@@ -35,8 +33,7 @@ python3 closed_loop.py --help
 | `ruler-v1.json` | The ruler: a frozen set of metrics, gates, and reference thresholds. Thresholds are *reference only* — the code surfaces numbers and never auto-promotes or auto-fails. |
 | `selfeval.py` | Evaluates the metrics that can be computed now, records `pending` for metrics not yet available, appends to the ledger, and emits a verdict from an explicit decision record. |
 | `agenda.py` | Builds the next agenda from four read-only sources (open loops, previous hypotheses, ruler gaps, operator notes), scores candidates by value × verifiability ÷ cost, and **rejects any item without an objective criterion**. |
-| `closed_loop.py` | The execution path: run a real task → independently recompute the evidence → attribute failure → next agenda. Supports integrity and regression tasks. |
-| `closed_loop_ext.py`, `closed_loop_tools.py`, `closed_loop_audit.py` | Extensions for additional task types, evidence tooling, and negative controls that prove the judge can actually return FAIL. |
+| `closed_loop.py` | The execution path: run a real task → independently recompute the evidence → attribute failure → next agenda. Includes negative controls that prove the judge can return FAIL. |
 | `tokguard.py` | Vocabulary id-space hygiene: append-only ids, retired ids never reused, mapping and validation of proposals. |
 | `loop.sh` | One-command daily sweep: back up the ledger → self-evaluate → audit for idle output → print the agenda. |
 
@@ -59,6 +56,8 @@ agenda.py → pick top item → closed_loop.py round
                               ↓
                          next agenda
 ```
+
+See [RESULTS.md](RESULTS.md) for the measured results and producing scripts.
 
 ## Status
 
