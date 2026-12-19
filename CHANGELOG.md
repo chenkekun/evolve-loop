@@ -6,13 +6,13 @@ All notable changes to `evolve-loop` are documented here. The format follows [Ke
 
 ### Added
 
-- Decision queue: promotion and rollback recorded as explicit decisions, never inferred from thresholds.
-- Negative-control checks proving the judge can return FAIL.
+- Decision queue: promotion and rollback recorded as explicit decisions.
+- Negative-control checks validating the judge's failure path.
 
 ### Changed
 
-- Metrics that cannot run are reported as pending instead of estimated.
-- Ruler thresholds marked reference-only.
+- Metrics not yet available are recorded as pending.
+- Ruler thresholds documented as reference values.
 
 ## [0.5.0] - 2026-11-03
 
@@ -26,7 +26,7 @@ All notable changes to `evolve-loop` are documented here. The format follows [Ke
 ### Added
 
 - Agenda scoring by value, verifiability and cost.
-- Rejection of items without an objective criterion.
+- Objective-criterion gate for agenda items.
 
 ## [0.3.0] - 2026-08-05
 
