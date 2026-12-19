@@ -4,6 +4,11 @@
 
 每一轮工作都被当作一个带外部可重算判据的假设：产出物落盘 → 由独立裁判从磁盘重新推导数字而不信任生产者 → 失败归因 → 下一项进入议程。任何东西都不会仅凭自述被晋升。
 
+[![verify](https://github.com/chenkekun/evolve-loop/actions/workflows/verify.yml/badge.svg)](https://github.com/chenkekun/evolve-loop/actions/workflows/verify.yml)
+![python](https://img.shields.io/badge/python-3.10%2B-blue)
+![deps](https://img.shields.io/badge/dependencies-stdlib%20only-green)
+![license](https://img.shields.io/badge/license-MIT-blue)
+
 [English](README.md) | **简体中文**
 
 ```bash
